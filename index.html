@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>FestProfile</title>
+  <meta name="description" content="PWA offline-first para lembrar e trocar sua foto de perfil em datas festivas, feriados e aniversários.">
+  <meta name="theme-color" content="#B8644B">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg">
+  <link rel="apple-touch-icon" href="./assets/logo.svg">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="https://raw.githubusercontent.com/Luis0s1/Luis0s1/main/style.css">
+</head>
+<body>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- Cabeçalho -->
+    <header class="top-header">
+      <div class="brand" id="brandHomeBtn" role="button" tabindex="0">
+        <svg class="brand-logo" viewBox="0 0 128 128" aria-label="FestProfile">
+          <defs>
+            <linearGradient id="hdr-clay-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#CC755A"/>
+              <stop offset="100%" stop-color="#9E5039"/>
+            </linearGradient>
+            <linearGradient id="hdr-face-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FFF9F4"/>
+              <stop offset="100%" stop-color="#F1E2D6"/>
+            </linearGradient>
+            <linearGradient id="hdr-badge-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#7E8E68"/>
+              <stop offset="100%" stop-color="#5E6D4C"/>
+            </linearGradient>
+          </defs>
+          <rect x="6" y="6" width="116" height="116" rx="30" fill="url(#hdr-clay-bg)"/>
+          <rect x="8.5" y="8.5" width="111" height="111" rx="28" fill="none" stroke="#FFF4EB" stroke-opacity="0.22" stroke-width="2"/>
+          <circle cx="62" cy="73" r="39" fill="#8A3F2A" fill-opacity="0.20"/>
+          <circle cx="33" cy="73" r="7.4" fill="#EFE0D3"/>
+          <circle cx="33.6" cy="73" r="3.6" fill="#E6B3A0" fill-opacity="0.68"/>
+          <circle cx="91" cy="73" r="7.4" fill="#EFE0D3"/>
+          <circle cx="90.4" cy="73" r="3.6" fill="#E6B3A0" fill-opacity="0.68"/>
+          <ellipse cx="62" cy="73" rx="31.5" ry="28" fill="url(#hdr-face-grad)"/>
+          <path d="M 48 53 Q 62 47 75 52" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" opacity="0.68"/>
+          <ellipse cx="43.5" cy="80" rx="5.2" ry="2.9" fill="#E59B84" fill-opacity="0.56"/>
+          <ellipse cx="80.5" cy="80" rx="5.2" ry="2.9" fill="#E59B84" fill-opacity="0.56"/>
+          <rect x="47" y="66" width="7.2" height="10.2" rx="3.6" fill="#32211C"/>
+          <circle cx="49.3" cy="68.8" r="1.7" fill="#FFF9F4"/>
+          <rect x="69.8" y="66" width="7.2" height="10.2" rx="3.6" fill="#32211C"/>
+          <circle cx="72.1" cy="68.8" r="1.7" fill="#FFF9F4"/>
+          <path d="M 54.5 79.5 Q 62 86.5 69.5 79.5" fill="none" stroke="#32211C" stroke-width="3.6" stroke-linecap="round"/>
+          <path d="M 31 28 L 33.4 34.6 L 40 37 L 33.4 39.4 L 31 46 L 28.6 39.4 L 22 37 L 28.6 34.6 Z" fill="#F6D5A1"/>
+          <g class="adaptive-logo-slot"></g>
+          <circle cx="91" cy="36" r="19" fill="#B86248"/>
+          <circle cx="91" cy="36" r="16" fill="url(#hdr-badge-grad)"/>
+          <path d="M 91 28.5 L 91 43.5 M 83.5 36 L 98.5 36" fill="none" stroke="#FFFBF8" stroke-width="4.4" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-text">
+          <strong data-i18n="appName">FestProfile</strong>
+          <span id="headerSubDate">—</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang-btn="pt">🇧🇷 PT</button>
+          <button type="button" data-lang-btn="en">🇺🇸 EN</button>
+          <button type="button" data-lang-btn="es">🇪🇸 ES</button>
+        </div>
+        <button type="button" class="btn btn-sm btn-surface header-desktop-only" id="luckyTopBtn" data-i18n="luckyBtn">Sorte</button>
+        <button type="button" class="btn btn-sm btn-surface header-desktop-only" id="settingsTopBtn" data-i18n="settingsBtn">Ajustes</button>
+        <button type="button" class="btn btn-sm btn-secondary header-desktop-only" data-eco-open data-i18n="projectsBtn">Projetos</button>
+      </div>
+    </header>
+
+    <!-- Tela Inicial -->
+    <main id="viewLanding" class="landing-card">
+      <svg class="landing-logo" viewBox="0 0 128 128" aria-label="FestProfile Logo">
+        <defs>
+          <linearGradient id="lnd-clay-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#CC755A"/>
+            <stop offset="100%" stop-color="#9E5039"/>
+          </linearGradient>
+          <linearGradient id="lnd-face-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#FFF9F4"/>
+            <stop offset="100%" stop-color="#F1E2D6"/>
+          </linearGradient>
+          <linearGradient id="lnd-badge-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#7E8E68"/>
+            <stop offset="100%" stop-color="#5E6D4C"/>
+          </linearGradient>
+        </defs>
+        <rect x="6" y="6" width="116" height="116" rx="30" fill="url(#lnd-clay-bg)"/>
+        <rect x="8.5" y="8.5" width="111" height="111" rx="28" fill="none" stroke="#FFF4EB" stroke-opacity="0.22" stroke-width="2"/>
+        <circle cx="62" cy="73" r="39" fill="#8A3F2A" fill-opacity="0.20"/>
+        <circle cx="33" cy="73" r="7.4" fill="#EFE0D3"/>
+        <circle cx="33.6" cy="73" r="3.6" fill="#E6B3A0" fill-opacity="0.68"/>
+        <circle cx="91" cy="73" r="7.4" fill="#EFE0D3"/>
+        <circle cx="90.4" cy="73" r="3.6" fill="#E6B3A0" fill-opacity="0.68"/>
+        <ellipse cx="62" cy="73" rx="31.5" ry="28" fill="url(#lnd-face-grad)"/>
+        <path d="M 48 53 Q 62 47 75 52" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" opacity="0.68"/>
+        <ellipse cx="43.5" cy="80" rx="5.2" ry="2.9" fill="#E59B84" fill-opacity="0.56"/>
+        <ellipse cx="80.5" cy="80" rx="5.2" ry="2.9" fill="#E59B84" fill-opacity="0.56"/>
+        <rect x="47" y="66" width="7.2" height="10.2" rx="3.6" fill="#32211C"/>
+        <circle cx="49.3" cy="68.8" r="1.7" fill="#FFF9F4"/>
+        <rect x="69.8" y="66" width="7.2" height="10.2" rx="3.6" fill="#32211C"/>
+        <circle cx="72.1" cy="68.8" r="1.7" fill="#FFF9F4"/>
+        <path d="M 54.5 79.5 Q 62 86.5 69.5 79.5" fill="none" stroke="#32211C" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M 31 28 L 33.4 34.6 L 40 37 L 33.4 39.4 L 31 46 L 28.6 39.4 L 22 37 L 28.6 34.6 Z" fill="#F6D5A1"/>
+        <g class="adaptive-logo-slot"></g>
+        <circle cx="91" cy="36" r="19" fill="#B86248"/>
+        <circle cx="91" cy="36" r="16" fill="url(#lnd-badge-grad)"/>
+        <path d="M 91 28.5 L 91 43.5 M 83.5 36 L 98.5 36" fill="none" stroke="#FFFBF8" stroke-width="4.4" stroke-linecap="round"/>
+      </svg>
+
+      <h1 data-i18n="appName">FestProfile</h1>
+      <p class="landing-tagline" data-i18n="tagline"></p>
+      <p class="landing-desc" data-i18n="landingDesc"></p>
+
+      <div class="feature-grid">
+        <div class="feature-item">
+          <strong data-i18n="landingFeature1Title"></strong>
+          <p data-i18n="landingFeature1Desc"></p>
+        </div>
+        <div class="feature-item">
+          <strong data-i18n="landingFeature2Title"></strong>
+          <p data-i18n="landingFeature2Desc"></p>
+        </div>
+        <div class="feature-item">
+          <strong data-i18n="landingFeature3Title"></strong>
+          <p data-i18n="landingFeature3Desc"></p>
+        </div>
+      </div>
+
+      <div class="landing-cta-row">
+        <button type="button" class="btn btn-primary arrow-cta" id="startOnboardingBtn">
+          <span data-i18n="startBtn">Começar</span> →
+        </button>
+        <button type="button" class="btn btn-surface hidden" id="installPwaBtn" data-i18n="installPwa">Instalar app</button>
+        <button type="button" class="btn btn-ghost hidden" id="goDashboardBtn" data-i18n="alreadySetup"></button>
+      </div>
+      <p class="ios-tip hidden" id="iosInstallTip" data-i18n="iosInstallTip"></p>
+    </main>
+
+    <!-- Onboarding em Etapas -->
+    <section id="viewOnboarding" class="onboarding-card hidden"></section>
+
+    <!-- Painel Principal -->
+    <section id="viewDashboard" class="hidden">
+      <div id="spotlightContainer"></div>
+
+      <form class="search-bar" id="googleSearchForm">
+        <input type="search" id="googleSearchInput" placeholder="Buscar ideias no Google...">
+        <button type="submit" class="btn btn-primary btn-sm" data-i18n="searchGoogleBtn">Pesquisar</button>
+      </form>
+
+      <div class="panel-card">
+        <div class="panel-head">
+          <h3 data-i18n="socialQuickLinks">Suas redes</h3>
+          <button type="button" class="btn btn-sm btn-surface" id="openSocialsBtn" data-i18n="manageSocialsBtn">Editar redes</button>
+        </div>
+        <div class="social-chips" id="socialChipsContainer"></div>
+      </div>
+
+      <nav class="tabs-bar" id="tabsBar">
+        <button type="button" class="tab-btn active" data-tab="upcoming" data-i18n="navUpcoming">Próximas</button>
+        <button type="button" class="tab-btn" data-tab="global" data-i18n="navGlobal">Globais</button>
+        <button type="button" class="tab-btn" data-tab="country" data-i18n="navCountry">País</button>
+        <button type="button" class="tab-btn" data-tab="state" data-i18n="navState">Estado</button>
+        <button type="button" class="tab-btn" data-tab="extras" data-i18n="navExtras">Extras</button>
+        <button type="button" class="tab-btn" data-tab="custom" data-i18n="navCustom">Minhas</button>
+      </nav>
+
+      <div class="list-toolbar">
+        <input type="search" class="input" id="filterInput" placeholder="Filtrar datas...">
+        <button type="button" class="btn btn-primary btn-sm" id="addCustomDateBtn">+ <span data-i18n="addCustomDateBtn">Nova data</span></button>
+        <button type="button" class="btn btn-surface btn-sm" id="toggleEffectBtn"></button>
+      </div>
+
+      <div id="eventsContainer"></div>
+    </section>
+
+    <footer class="app-footer">
+      <span>FestProfile · Offline-first</span>
+      <button type="button" class="btn btn-sm btn-ghost" id="privacyFooterBtn" data-i18n="privacyTermsBtn">Privacidade & Termos</button>
+      <button type="button" class="btn btn-sm btn-ghost" data-eco-open data-i18n="projectsBtn">Projetos</button>
+    </footer>
+  </div>
+
+  <!-- Navegação inferior mobile -->
+  <nav class="mobile-nav">
+    <button type="button" class="btn btn-sm btn-surface" id="mobLuckyBtn" data-i18n="luckyBtn">Sorte</button>
+    <button type="button" class="btn btn-sm btn-surface" id="mobSettingsBtn" data-i18n="settingsBtn">Ajustes</button>
+    <button type="button" class="btn btn-sm btn-secondary" data-eco-open data-i18n="projectsBtn">Projetos</button>
+  </nav>
+
+  <!-- Container genérico de modais do FestProfile -->
+  <div id="modalRoot"></div>
+  <div class="toast-container" id="toastRoot"></div>
+
+  <!-- Scripts do FestProfile -->
+  <script src="./js/i18n.js"></script>
+  <script src="./js/data/global.js"></script>
+  <script src="./js/data/countries.js"></script>
+  <script src="./js/data/states.js"></script>
+  <script src="./js/data/extras.js"></script>
+  <script src="./js/effects.js"></script>
+  <script src="./js/notifications.js"></script>
+  <script src="./js/app.js"></script>
+
+  <!-- Script central do ecossistema (@luis0s1) -->
+  <script src="https://raw.githubusercontent.com/Luis0s1/Luis0s1/main/script.js"></script>
+</body>
+</html>

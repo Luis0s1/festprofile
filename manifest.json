@@ -1,0 +1,25 @@
+{
+  "name": "FestProfile",
+  "short_name": "FestProfile",
+  "description": "PWA offline-first para lembrar e trocar sua foto de perfil em datas festivas, feriados e aniversários.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F6EFEA",
+  "theme_color": "#B8644B",
+  "lang": "pt-BR",
+  "categories": [
+    "lifestyle",
+    "social",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "./assets/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
